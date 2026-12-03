@@ -49,7 +49,7 @@ const SHOWCASE_CARDS: ShowcaseCardData[] = [
     headline:
       'Play-Ready Comfort. Featherlight Straps Built For Every Adventure.',
     ctaLabel: 'Shop Kids',
-    image: '/images/cat-kids.jpg',
+    image: '/CB%20221.jpg.jpeg',
     dotColor: '#CC1D5A',
     hoverButtonBg: 'group-hover:bg-[#CC1D5A]',
   },

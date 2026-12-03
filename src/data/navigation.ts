@@ -46,7 +46,7 @@ export const SHOP_MEGA_CATEGORIES: MegaMenuCategory[] = [
     title: "Kids' Footwear",
     tagline: 'Lightweight flex, breathable support, play-ready grip.',
     href: '/#featured-footwear',
-    image: '/images/cat-kids.jpg',
+    image: '/CB%20221.jpg.jpeg',
     accentColor: '#CC1D5A',
     badge: 'Play-Ready',
     subLinks: [
