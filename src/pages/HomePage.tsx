@@ -12,8 +12,8 @@ export function HomePage() {
         title="CALYBZO — Honouring Your Dignity | Modern Sneakers & Footwear"
         description="Explore CALYBZO signature footwear for Women's, Men's, and Kids'. Hand-finished leather court sneakers and breathable runners engineered for daily poise."
         path="/"
-        image="/images/hero-1.jpg"
-        imageAlt="CALYBZO crimson and ocean navy leather court sneakers"
+        image="/1920x1080%20px-01.jpg.jpeg"
+        imageAlt="CALYBZO signature women's and men's modern footwear"
       />
       <HeroSection />
       <StyleShowcaseSection />

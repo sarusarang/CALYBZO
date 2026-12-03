@@ -33,9 +33,9 @@ export function HeroSection() {
   return (
     <section
       aria-label="Featured Calybzo Footwear"
-      className="relative flex min-h-[92svh] w-full items-center overflow-hidden bg-[#141416] pt-[74px] lg:min-h-[100svh]"
+      className="relative flex min-h-[88svh] w-full items-center overflow-hidden bg-[#EDE8E4] pt-[74px] lg:min-h-[100svh]"
     >
-      {/* Pure Studio Photography (No Color Overlays) */}
+      {/* Pure 1920x1080 Studio Photography */}
       <AnimatePresence mode="wait">
         <motion.div
           key={currentSlide.id}
@@ -48,13 +48,24 @@ export function HeroSection() {
           <motion.img
             src={currentSlide.image}
             alt={currentSlide.imageAlt}
-            initial={{ scale: 1.06, opacity: 0.85 }}
+            initial={{ scale: 1.05, opacity: 0.88 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 1.8, ease: EDITORIAL_EASE }}
-            className="h-full w-full object-cover object-[72%_18%] sm:object-[68%_15%] lg:object-[center_14%]"
+            className="h-full w-full object-cover object-[62%_center] sm:object-[58%_center] lg:object-center"
           />
 
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/70 via-black/25 to-transparent lg:hidden" />
+          {/* Subtle black inset vignette around the hero banner */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              boxShadow:
+                'inset 0 110px 100px -45px rgba(0, 0, 0, 0.42), inset 0 -55px 90px -45px rgba(0, 0, 0, 0.16), inset 0 0 90px rgba(0, 0, 0, 0.12)',
+            }}
+          />
+
+          {/* Soft bottom legibility gradient on mobile touch screens only */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-white/88 via-white/52 to-transparent lg:hidden" />
         </motion.div>
       </AnimatePresence>
 
@@ -73,7 +84,7 @@ export function HeroSection() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.75, delay: 0.05, ease: EDITORIAL_EASE }}
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#FAF5F7] uppercase backdrop-blur-md"
+                className="inline-flex items-center gap-2 rounded-full border border-[#231F20]/12 bg-white/75 px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#231F20] uppercase shadow-xs backdrop-blur-md"
               >
                 <span className="size-1.5 rounded-full bg-[#CC1D5A]" />
                 {currentSlide.eyebrow}
@@ -85,7 +96,7 @@ export function HeroSection() {
                 delay={0.14}
                 stagger={0.13}
                 duration={1.1}
-                className="mt-5 font-display text-[2.65rem] leading-[1.02] font-bold tracking-[-0.02em] text-[#FAF5F7] sm:text-6xl lg:text-[4.65rem]"
+                className="mt-5 font-display text-[2.55rem] leading-[1.02] font-bold tracking-[-0.02em] text-[#231F20] sm:text-6xl lg:text-[4.6rem]"
               />
 
               <motion.div
@@ -108,7 +119,7 @@ export function HeroSection() {
                   onClick={() =>
                     jumpToFootwear(targetFromRoute(currentSlide.secondaryTo))
                   }
-                  className="inline-flex items-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-medium text-white backdrop-blur-md transition-all duration-300 hover:border-[#00548A] hover:bg-[#00548A]/80"
+                  className="inline-flex items-center gap-2 rounded-2xl border border-[#231F20]/15 bg-white/75 px-6 py-3.5 text-sm font-semibold text-[#231F20] shadow-xs backdrop-blur-md transition-all duration-300 hover:border-[#231F20] hover:bg-[#231F20] hover:text-white"
                 >
                   {currentSlide.secondaryLabel}
                 </button>
@@ -121,7 +132,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.72, ease: EDITORIAL_EASE }}
-            className="mt-8 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar lg:hidden"
+            className="mt-7 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar lg:hidden"
           >
             {(
               [
@@ -135,7 +146,7 @@ export function HeroSection() {
                 key={pill.label}
                 type="button"
                 onClick={() => jumpToFootwear(pill.target)}
-                className="shrink-0 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-md active:bg-[#CC1D5A]"
+                className="shrink-0 rounded-full border border-[#231F20]/15 bg-white/80 px-4 py-1.5 text-xs font-semibold text-[#231F20] shadow-xs backdrop-blur-md active:bg-[#CC1D5A] active:text-white"
               >
                 {pill.label}
               </button>
@@ -159,7 +170,7 @@ export function HeroSection() {
                 className={`block h-1.5 rounded-full transition-all duration-500 ${
                   index === activeIndex
                     ? 'w-8 bg-[#CC1D5A]'
-                    : 'w-2.5 bg-white/35 group-hover:bg-white/65'
+                    : 'w-2.5 bg-[#231F20]/25 group-hover:bg-[#231F20]/50'
                 }`}
               />
             </button>
@@ -171,7 +182,7 @@ export function HeroSection() {
             type="button"
             onClick={() => setIsPaused((prev) => !prev)}
             aria-label={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
-            className="relative inline-flex size-10 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-md transition-transform hover:scale-105"
+            className="relative inline-flex size-10 items-center justify-center rounded-full bg-[#231F20]/80 text-white shadow-md backdrop-blur-md transition-transform hover:scale-105"
           >
             <svg className="absolute inset-0 size-10 -rotate-90" viewBox="0 0 40 40">
               <circle

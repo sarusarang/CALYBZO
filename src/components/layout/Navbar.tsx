@@ -77,7 +77,7 @@ export function Navbar() {
               className={cn(
                 'inline-flex size-10 items-center justify-center rounded-full transition-colors duration-300 lg:hidden',
                 isTransparent
-                  ? 'bg-white/12 text-white hover:bg-white/22'
+                  ? 'bg-white/15 text-white backdrop-blur-md hover:bg-white/25'
                   : 'bg-[#F3ECEF] text-[#231F20] hover:bg-[#CC1D5A]/10 hover:text-[#CC1D5A]'
               )}
             >
@@ -107,7 +107,7 @@ export function Navbar() {
                     'rounded-full px-4 py-2 text-sm font-medium transition-all duration-300',
                     isTransparent
                       ? isActive
-                        ? 'bg-white/16 text-white'
+                        ? 'bg-white/20 font-semibold text-white backdrop-blur-sm'
                         : 'text-white/90 hover:bg-white/12 hover:text-white'
                       : isActive
                         ? 'bg-[#CC1D5A]/10 font-semibold text-[#CC1D5A]'
@@ -129,7 +129,7 @@ export function Navbar() {
               className={cn(
                 'inline-flex size-10 items-center justify-center rounded-full transition-colors duration-300',
                 isTransparent
-                  ? 'text-white/95 hover:bg-white/12 hover:text-white'
+                  ? 'text-white/95 hover:bg-white/15 hover:text-white'
                   : 'text-[#231F20] hover:bg-[#F3ECEF] hover:text-[#CC1D5A]'
               )}
             >
@@ -143,7 +143,7 @@ export function Navbar() {
               className={cn(
                 'relative inline-flex size-10 items-center justify-center rounded-full transition-colors duration-300',
                 isTransparent
-                  ? 'text-white/95 hover:bg-white/12 hover:text-white'
+                  ? 'text-white/95 hover:bg-white/15 hover:text-white'
                   : 'text-[#231F20] hover:bg-[#F3ECEF] hover:text-[#CC1D5A]'
               )}
             >

@@ -25,9 +25,9 @@ const SHOWCASE_CARDS: ShowcaseCardData[] = [
     category: 'womens',
     division: "Women's",
     headline:
-      'Sneakers That Move With You, Comfortable, Durable, And Always In Style.',
+      'Footwear That Moves With You, Comfortable, Durable, And Always In Style.',
     ctaLabel: 'Find Your Fit',
-    image: '/images/cat-womens.jpg',
+    image: '/1200%20%C3%97%201600%20px%20ladies-04.jpg.jpeg',
     dotColor: '#CC1D5A',
     hoverButtonBg: 'group-hover:bg-[#CC1D5A]',
   },
