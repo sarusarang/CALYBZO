@@ -33,7 +33,7 @@ export const SHOP_MEGA_CATEGORIES: MegaMenuCategory[] = [
     title: "Men's Footwear",
     tagline: 'Architectural court lines & cushioned everyday craft.',
     href: '/#featured-footwear',
-    image: '/images/cat-mens.jpg',
+    image: '/CB%201501.jpg.jpeg',
     accentColor: '#00548A',
     badge: 'Bestsellers',
     subLinks: [

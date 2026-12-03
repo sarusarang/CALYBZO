@@ -47,9 +47,9 @@ export function CtaBannerSection() {
           {/* Background Sneaker Photo with Smooth Reveal */}
           <div className="absolute inset-0 transition-transform duration-900 ease-out group-hover:scale-105">
             <RevealImage
-              src="/images/cat-mens.jpg"
+              src="/1920x1080%20px-02.jpg.jpeg"
               alt="Calybzo signature footwear"
-              className="h-full w-full object-cover object-[center_64%]"
+              className="h-full w-full object-cover object-[center_75%]"
             />
           </div>
 

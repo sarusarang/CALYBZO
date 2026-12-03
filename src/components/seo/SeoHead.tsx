@@ -44,7 +44,7 @@ export function SeoHead({
   title,
   description,
   path = '/',
-  image = '/images/hero-1.jpg',
+  image = '/1920x1080%20px-01.jpg.jpeg',
   imageAlt = 'CALYBZO signature modern footwear',
   noIndex = false,
 }: SeoHeadProps) {

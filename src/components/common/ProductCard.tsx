@@ -87,11 +87,11 @@ export function ProductCard({ product, className }: ProductCardProps) {
 
         <div className="mt-2.5 flex items-baseline gap-2 border-t border-black/[0.05] pt-2 sm:mt-3 sm:pt-2.5">
           <span className="text-sm font-bold text-[#231F20] sm:text-base">
-            ${product.price}
+            ₹{product.price}
           </span>
           {product.originalPrice && (
             <span className="text-[11px] text-[#645C60] line-through sm:text-xs">
-              ${product.originalPrice}
+              ₹{product.originalPrice}
             </span>
           )}
         </div>

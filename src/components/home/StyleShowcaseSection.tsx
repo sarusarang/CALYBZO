@@ -36,9 +36,9 @@ const SHOWCASE_CARDS: ShowcaseCardData[] = [
     category: 'mens',
     division: "Men's",
     headline:
-      'Fresh Drops. Iconic Silhouettes. Sneakers That Speak Before You Do.',
+      'Fresh Drops. Iconic Silhouettes. Footwear That Speaks Before You Do.',
     ctaLabel: 'Get Your Pair',
-    image: '/images/cat-mens.jpg',
+    image: '/CB%201501.jpg.jpeg',
     dotColor: '#00548A',
     hoverButtonBg: 'group-hover:bg-[#00548A]',
   },
