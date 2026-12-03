@@ -1,19 +1,19 @@
 import { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { RevealImage } from '@/components/animations/RevealImage'
 import { MotionFade, MotionSection } from '@/components/animations/MotionSection'
 import { EDITORIAL_EASE, itemVariants } from '@/components/animations/variants'
+import { useStore, type FootwearFilter } from '@/context/store-context'
 import { cn } from '@/lib/utils'
 
 interface ShowcaseCardData {
   id: string
+  category: FootwearFilter
   division: string
   headline: string
   ctaLabel: string
-  ctaTo: string
   image: string
   dotColor: string
   hoverButtonBg: string
@@ -22,50 +22,51 @@ interface ShowcaseCardData {
 const SHOWCASE_CARDS: ShowcaseCardData[] = [
   {
     id: 'womens-comfort',
+    category: 'womens',
     division: "Women's",
     headline:
       'Sneakers That Move With You, Comfortable, Durable, And Always In Style.',
     ctaLabel: 'Find Your Fit',
-    ctaTo: '/shop/womens',
     image: '/images/cat-womens.jpg',
     dotColor: '#CC1D5A',
     hoverButtonBg: 'group-hover:bg-[#CC1D5A]',
   },
   {
     id: 'mens-fresh',
+    category: 'mens',
     division: "Men's",
     headline:
       'Fresh Drops. Iconic Silhouettes. Sneakers That Speak Before You Do.',
     ctaLabel: 'Get Your Pair',
-    ctaTo: '/shop/mens',
     image: '/images/cat-mens.jpg',
     dotColor: '#00548A',
     hoverButtonBg: 'group-hover:bg-[#00548A]',
   },
   {
     id: 'kids-play',
+    category: 'kids',
     division: "Kids'",
     headline:
       'Play-Ready Comfort. Featherlight Straps Built For Every Adventure.',
     ctaLabel: 'Shop Kids',
-    ctaTo: '/shop/kids',
     image: '/images/cat-kids.jpg',
     dotColor: '#CC1D5A',
     hoverButtonBg: 'group-hover:bg-[#CC1D5A]',
   },
 ]
 
-const MOBILE_CHIPS = [
-  { label: 'All Footwear', to: '/shop' },
-  { label: "Women's", to: '/shop/womens' },
-  { label: "Men's", to: '/shop/mens' },
-  { label: "Kids'", to: '/shop/kids' },
+const MOBILE_CHIPS: { label: string; category: FootwearFilter }[] = [
+  { label: 'All Footwear', category: 'all' },
+  { label: "Women's", category: 'womens' },
+  { label: "Men's", category: 'mens' },
+  { label: "Kids'", category: 'kids' },
 ]
 
 export function StyleShowcaseSection() {
   const railRef = useRef<HTMLDivElement>(null)
   const [activeCard, setActiveCard] = useState(0)
   const [hoveredId, setHoveredId] = useState<string | null>(null)
+  const { jumpToFootwear } = useStore()
 
   const handleRailScroll = () => {
     const el = railRef.current
@@ -89,22 +90,24 @@ export function StyleShowcaseSection() {
           />
 
           <MotionFade delay={0.2} className="hidden md:block">
-            <Link
-              to="/shop"
+            <button
+              type="button"
+              onClick={() => jumpToFootwear('all')}
               className="group inline-flex items-center gap-2 rounded-full bg-[#CC1D5A] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_12px_26px_-10px_rgba(204,29,90,0.45)] transition-all duration-300 hover:bg-[#00548A]"
             >
               <span>Explore All Footwear</span>
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
+            </button>
           </MotionFade>
         </div>
 
         {/* Mobile Quick Division Chips */}
         <div className="mt-4 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar md:hidden">
           {MOBILE_CHIPS.map((chip, index) => (
-            <Link
+            <button
               key={chip.label}
-              to={chip.to}
+              type="button"
+              onClick={() => jumpToFootwear(chip.category)}
               className={cn(
                 'shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-colors',
                 index === 0
@@ -113,7 +116,7 @@ export function StyleShowcaseSection() {
               )}
             >
               {chip.label}
-            </Link>
+            </button>
           ))}
         </div>
 
@@ -135,8 +138,11 @@ export function StyleShowcaseSection() {
                   onMouseLeave={() => setHoveredId(null)}
                   className="group relative aspect-[3/4] w-[82vw] max-w-[360px] shrink-0 snap-center overflow-hidden rounded-2xl bg-[#231F20] shadow-[0_22px_50px_-24px_rgba(35,31,32,0.32)] transition-shadow duration-500 hover:shadow-[0_28px_60px_-20px_rgba(204,29,90,0.28)] md:w-auto md:max-w-none"
                 >
-                  <Link to={card.ctaTo} className="block h-full w-full">
-                    {/* Studio Photo with Smooth Reveal + Hover Scale */}
+                  <button
+                    type="button"
+                    onClick={() => jumpToFootwear(card.category)}
+                    className="block h-full w-full text-left"
+                  >
                     <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-105">
                       <RevealImage
                         src={card.image}
@@ -145,14 +151,12 @@ export function StyleShowcaseSection() {
                       />
                     </div>
 
-                    {/* Atmospheric Gradient (Deepens Smoothly on Hover) */}
                     <motion.div
                       animate={{ opacity: isHovered ? 0.95 : 0.78 }}
                       transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
                       className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/20 via-black/10 to-black/82"
                     />
 
-                    {/* Top Bar: Centered Division Badge + Animated Corner Arrow */}
                     <div className="absolute inset-x-5 top-5 flex items-center justify-between">
                       <span className="size-9" aria-hidden="true" />
 
@@ -177,7 +181,6 @@ export function StyleShowcaseSection() {
                       </motion.span>
                     </div>
 
-                    {/* Bottom-Left Editorial Copy & Button with Unified Hover Lift */}
                     <motion.div
                       animate={{ y: isHovered ? -6 : 0 }}
                       transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
@@ -197,13 +200,12 @@ export function StyleShowcaseSection() {
                         <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                       </span>
                     </motion.div>
-                  </Link>
+                  </button>
                 </motion.article>
               )
             })}
           </div>
 
-          {/* Mobile App Scroll Dots */}
           <div className="mt-3 flex items-center justify-center gap-1.5 md:hidden">
             {SHOWCASE_CARDS.map((card, index) => (
               <span

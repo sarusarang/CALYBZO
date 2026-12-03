@@ -1,14 +1,35 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import Lenis from 'lenis'
 
+let activeLenis: Lenis | null = null
+
 /**
- * Initializes Lenis smooth scrolling across the application
- * and resets scroll cleanly when navigating between routes.
+ * Smoothly scrolls to a target selector or Y position using Lenis when available.
+ */
+export function smoothScrollTo(target: string | number, offset = -84) {
+  if (activeLenis) {
+    activeLenis.scrollTo(target, { offset, duration: 1.15 })
+    return
+  }
+
+  if (typeof target === 'number') {
+    window.scrollTo({ top: target, behavior: 'smooth' })
+    return
+  }
+
+  const element = document.querySelector(target)
+  if (element) {
+    const top = element.getBoundingClientRect().top + window.scrollY + offset
+    window.scrollTo({ top, behavior: 'smooth' })
+  }
+}
+
+/**
+ * Initializes Lenis smooth scrolling across the application.
  */
 export function useLenis() {
-  const lenisRef = useRef<Lenis | null>(null)
-  const { pathname, hash } = useLocation()
+  const { pathname } = useLocation()
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -25,7 +46,7 @@ export function useLenis() {
       touchMultiplier: 1.4,
     })
 
-    lenisRef.current = lenis
+    activeLenis = lenis
     let rafId = 0
 
     function raf(time: number) {
@@ -38,29 +59,17 @@ export function useLenis() {
     return () => {
       cancelAnimationFrame(rafId)
       lenis.destroy()
-      lenisRef.current = null
+      if (activeLenis === lenis) {
+        activeLenis = null
+      }
     }
   }, [])
 
   useEffect(() => {
-    if (hash) {
-      const target = document.querySelector(hash)
-      if (target) {
-        if (lenisRef.current) {
-          lenisRef.current.scrollTo(target as HTMLElement, { offset: -88 })
-        } else {
-          target.scrollIntoView({ behavior: 'smooth' })
-        }
-        return
-      }
-    }
-
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true })
+    if (activeLenis) {
+      activeLenis.scrollTo(0, { immediate: true })
     } else {
       window.scrollTo(0, 0)
     }
-  }, [pathname, hash])
-
-  return lenisRef
+  }, [pathname])
 }

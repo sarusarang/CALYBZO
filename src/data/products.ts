@@ -189,8 +189,3 @@ export const PRODUCTS: Product[] = [
     image: '/images/cat-kids.jpg',
   },
 ]
-
-export function getProductsByCategory(category?: string): Product[] {
-  if (!category || category === 'all') return PRODUCTS
-  return PRODUCTS.filter((product) => product.category === category)
-}

@@ -1,44 +1,48 @@
 import { useState, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import { BrandLogo } from '@/components/common/BrandLogo'
 import { MotionFade } from '@/components/animations/MotionSection'
 import { EDITORIAL_EASE } from '@/components/animations/variants'
+import { useStore, type FootwearFilter } from '@/context/store-context'
+import { smoothScrollTo } from '@/hooks/useLenis'
 import { cn } from '@/lib/utils'
+
+interface FooterLinkItem {
+  label: string
+  target: 'top' | FootwearFilter
+}
 
 interface FooterColumn {
   title: string
-  links: { label: string; to: string }[]
+  links: FooterLinkItem[]
 }
 
 const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: 'Categories',
     links: [
-      { label: 'Home', to: '/' },
-      { label: 'Women', to: '/shop/womens' },
-      { label: 'Men', to: '/shop/mens' },
-      { label: 'Kids', to: '/shop/kids' },
-      { label: 'All Footwear', to: '/shop' },
+      { label: 'Home', target: 'top' },
+      { label: 'Women', target: 'womens' },
+      { label: 'Men', target: 'mens' },
+      { label: 'Kids', target: 'kids' },
+      { label: 'All Drops', target: 'all' },
     ],
   },
   {
-    title: 'Footwear Styles',
+    title: 'Footwear Edits',
     links: [
-      { label: 'Court Sneakers', to: '/shop?style=court' },
-      { label: 'Everyday Runners', to: '/shop?style=runners' },
-      { label: 'Platform Styles', to: '/shop/womens?style=platforms' },
-      { label: 'Kids Easy-Straps', to: '/shop/kids?style=straps' },
+      { label: "Women's Collection", target: 'womens' },
+      { label: "Men's Collection", target: 'mens' },
+      { label: "Kids' Collection", target: 'kids' },
+      { label: 'Signature Lineup', target: 'all' },
     ],
   },
   {
-    title: 'Customer Care',
+    title: 'Explore',
     links: [
-      { label: 'Shop All', to: '/shop' },
-      { label: 'Free Shipping $150+', to: '/shop' },
-      { label: 'Size & Fit', to: '/shop' },
-      { label: 'Featured Drops', to: '/' },
+      { label: 'Featured Footwear', target: 'all' },
+      { label: 'Back to Top', target: 'top' },
     ],
   },
 ]
@@ -86,10 +90,18 @@ const SOCIAL_LINKS: { label: string; href: string; icon: ReactNode }[] = [
 
 export function Footer() {
   const [openMobileGroup, setOpenMobileGroup] = useState<string>('Categories')
+  const { jumpToFootwear } = useStore()
+
+  const handleLinkClick = (target: 'top' | FootwearFilter) => {
+    if (target === 'top') {
+      smoothScrollTo(0, 0)
+      return
+    }
+    jumpToFootwear(target)
+  }
 
   return (
     <footer className="relative overflow-hidden bg-[#181316] pt-12 pb-24 text-white sm:pt-14 lg:pb-6">
-      {/* Subtle Brand Ambient Glows */}
       <div
         className="pointer-events-none absolute -top-24 -left-24 size-80 rounded-full blur-3xl"
         style={{ background: 'rgba(204, 29, 90, 0.12)' }}
@@ -99,7 +111,6 @@ export function Footer() {
         style={{ background: 'rgba(0, 84, 138, 0.14)' }}
       />
 
-      {/* Subtle Watermark Ring Motif */}
       <svg
         aria-hidden="true"
         viewBox="0 0 220 220"
@@ -142,12 +153,13 @@ export function Footer() {
                   <ul className="mt-3.5 space-y-2 text-sm text-white/65">
                     {col.links.map((link) => (
                       <li key={link.label}>
-                        <Link
-                          to={link.to}
-                          className="transition-colors duration-200 hover:text-white"
+                        <button
+                          type="button"
+                          onClick={() => handleLinkClick(link.target)}
+                          className="text-left transition-colors duration-200 hover:text-white"
                         >
                           {link.label}
-                        </Link>
+                        </button>
                       </li>
                     ))}
                   </ul>
@@ -192,12 +204,13 @@ export function Footer() {
                         >
                           {col.links.map((link) => (
                             <li key={link.label}>
-                              <Link
-                                to={link.to}
-                                className="block py-1 active:text-[#CC1D5A]"
+                              <button
+                                type="button"
+                                onClick={() => handleLinkClick(link.target)}
+                                className="block w-full py-1 text-left active:text-[#CC1D5A]"
                               >
                                 {link.label}
-                              </Link>
+                              </button>
                             </li>
                           ))}
                         </motion.ul>

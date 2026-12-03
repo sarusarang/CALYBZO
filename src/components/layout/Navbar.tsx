@@ -1,60 +1,47 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ChevronDown, Heart, Menu, Search } from 'lucide-react'
+import { Heart, Menu, Search } from 'lucide-react'
 import { PRIMARY_NAV_ITEMS } from '@/data/navigation'
 import { useScrollPosition } from '@/hooks/useScrollPosition'
+import { smoothScrollTo } from '@/hooks/useLenis'
 import { useStore } from '@/context/store-context'
 import { BrandLogo } from '@/components/common/BrandLogo'
-import { ShopMegaMenu } from '@/components/layout/ShopMegaMenu'
 import { MobileDrawer } from '@/components/layout/MobileDrawer'
 import { EDITORIAL_EASE } from '@/components/animations/variants'
 import { cn } from '@/lib/utils'
 
 export function Navbar() {
   const { pathname } = useLocation()
+  const navigate = useNavigate()
   const isScrolled = useScrollPosition(24)
-  const { wishlist, openSearch } = useStore()
+  const { wishlist, activeCategory, jumpToFootwear, openSearch } = useStore()
 
-  const [shopOpenPath, setShopOpenPath] = useState<string | null>(null)
   const [mobileOpenPath, setMobileOpenPath] = useState<string | null>(null)
-  const closeTimerRef = useRef<number | null>(null)
 
-  const isShopOpen = shopOpenPath === pathname
   const isMobileOpen = mobileOpenPath === pathname
-  const isTransparent = pathname === '/' && !isScrolled && !isShopOpen
+  const isTransparent = pathname === '/' && !isScrolled
 
-  const clearCloseTimer = () => {
-    if (closeTimerRef.current !== null) {
-      window.clearTimeout(closeTimerRef.current)
-      closeTimerRef.current = null
+  const handleNavClick = (target: 'top' | 'all' | 'womens' | 'mens' | 'kids') => {
+    if (target === 'top') {
+      if (pathname !== '/') {
+        navigate('/')
+      } else {
+        smoothScrollTo(0, 0)
+      }
+      return
     }
-  }
-
-  const handleShopEnter = () => {
-    clearCloseTimer()
-    setShopOpenPath(pathname)
-  }
-
-  const handleShopLeave = () => {
-    clearCloseTimer()
-    closeTimerRef.current = window.setTimeout(() => {
-      setShopOpenPath(null)
-    }, 160)
+    jumpToFootwear(target)
   }
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setShopOpenPath(null)
         setMobileOpenPath(null)
       }
     }
     window.addEventListener('keydown', onKeyDown)
-    return () => {
-      window.removeEventListener('keydown', onKeyDown)
-      clearCloseTimer()
-    }
+    return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
   return (
@@ -100,58 +87,22 @@ export function Navbar() {
             <BrandLogo size="md" overDark={isTransparent} />
           </div>
 
-          {/* Center: Desktop Nav Links + Shop Mega Dropdown */}
+          {/* Center: Desktop Nav Links (Home, Women, Men, Kids) */}
           <nav
             aria-label="Primary navigation"
             className="hidden items-center gap-1 lg:flex"
           >
             {PRIMARY_NAV_ITEMS.map((item) => {
               const isActive =
-                item.href === '/shop'
-                  ? pathname === '/shop' || isShopOpen
-                  : pathname === item.href
-
-              if (item.hasDropdown) {
-                return (
-                  <div
-                    key={item.label}
-                    onMouseEnter={handleShopEnter}
-                    onMouseLeave={handleShopLeave}
-                    className="relative"
-                  >
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setShopOpenPath((prev) =>
-                          prev === pathname ? null : pathname
-                        )
-                      }
-                      aria-expanded={isShopOpen}
-                      className={cn(
-                        'inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-all duration-300',
-                        isTransparent
-                          ? 'text-white/95 hover:bg-white/12 hover:text-white'
-                          : isActive
-                            ? 'bg-[#CC1D5A]/10 text-[#CC1D5A]'
-                            : 'text-[#231F20]/85 hover:bg-[#FAF5F7] hover:text-[#CC1D5A]'
-                      )}
-                    >
-                      <span>{item.label}</span>
-                      <ChevronDown
-                        className={cn(
-                          'size-3.5 transition-transform duration-300',
-                          isShopOpen && 'rotate-180'
-                        )}
-                      />
-                    </button>
-                  </div>
-                )
-              }
+                item.target === 'top'
+                  ? pathname === '/' && !isScrolled
+                  : isScrolled && activeCategory === item.target
 
               return (
-                <Link
+                <button
                   key={item.label}
-                  to={item.href}
+                  type="button"
+                  onClick={() => handleNavClick(item.target)}
                   className={cn(
                     'rounded-full px-4 py-2 text-sm font-medium transition-all duration-300',
                     isTransparent
@@ -164,7 +115,7 @@ export function Navbar() {
                   )}
                 >
                   {item.label}
-                </Link>
+                </button>
               )
             })}
           </nav>
@@ -185,8 +136,9 @@ export function Navbar() {
               <Search className="size-[19px]" strokeWidth={1.75} />
             </button>
 
-            <Link
-              to="/shop"
+            <button
+              type="button"
+              onClick={() => jumpToFootwear('all')}
               aria-label="Saved footwear"
               className={cn(
                 'relative inline-flex size-10 items-center justify-center rounded-full transition-colors duration-300',
@@ -201,17 +153,10 @@ export function Navbar() {
                   {wishlist.length}
                 </span>
               )}
-            </Link>
+            </button>
           </div>
         </div>
       </motion.header>
-
-      <ShopMegaMenu
-        isOpen={isShopOpen}
-        onClose={() => setShopOpenPath(null)}
-        onMouseEnter={handleShopEnter}
-        onMouseLeave={handleShopLeave}
-      />
 
       <MobileDrawer
         isOpen={isMobileOpen}

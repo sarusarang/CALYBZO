@@ -1,9 +1,15 @@
 import { createContext, useContext } from 'react'
+import type { FootwearCategory } from '@/types/store'
+
+export type FootwearFilter = 'all' | FootwearCategory
 
 export interface StoreContextValue {
   wishlist: string[]
   isSearchOpen: boolean
   toastMessage: string | null
+  activeCategory: FootwearFilter
+  setActiveCategory: (category: FootwearFilter) => void
+  jumpToFootwear: (category?: FootwearFilter) => void
   openSearch: () => void
   closeSearch: () => void
   toggleWishlist: (productId: string) => void

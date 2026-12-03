@@ -1,11 +1,16 @@
-import type { MegaMenuCategory, NavItem } from '@/types/store'
+import type { FootwearFilter } from '@/context/store-context'
+import type { MegaMenuCategory } from '@/types/store'
 
-export const PRIMARY_NAV_ITEMS: NavItem[] = [
-  { label: 'Home', href: '/' },
-  { label: 'Shop', href: '/shop', hasDropdown: true },
-  { label: 'Women', href: '/shop/womens' },
-  { label: 'Men', href: '/shop/mens' },
-  { label: 'Kids', href: '/shop/kids' },
+export interface HomeNavItem {
+  label: string
+  target: 'top' | FootwearFilter
+}
+
+export const PRIMARY_NAV_ITEMS: HomeNavItem[] = [
+  { label: 'Home', target: 'top' },
+  { label: 'Women', target: 'womens' },
+  { label: 'Men', target: 'mens' },
+  { label: 'Kids', target: 'kids' },
 ]
 
 export const SHOP_MEGA_CATEGORIES: MegaMenuCategory[] = [
@@ -13,48 +18,41 @@ export const SHOP_MEGA_CATEGORIES: MegaMenuCategory[] = [
     id: 'womens',
     title: "Women's Footwear",
     tagline: 'Sculpted silhouettes engineered for effortless poise.',
-    href: '/shop/womens',
+    href: '/#featured-footwear',
     image: '/images/cat-womens.jpg',
     accentColor: '#CC1D5A',
     badge: 'New Season',
     subLinks: [
-      { label: 'Sculpted Runners', href: '/shop/womens?style=runners' },
-      { label: 'Court Essentials', href: '/shop/womens?style=court' },
-      { label: 'Elevated Platforms', href: '/shop/womens?style=platforms' },
+      { label: 'Sculpted Runners', href: '/#featured-footwear' },
+      { label: 'Court Essentials', href: '/#featured-footwear' },
+      { label: 'Elevated Platforms', href: '/#featured-footwear' },
     ],
   },
   {
     id: 'mens',
     title: "Men's Footwear",
     tagline: 'Architectural court lines & cushioned everyday craft.',
-    href: '/shop/mens',
+    href: '/#featured-footwear',
     image: '/images/cat-mens.jpg',
     accentColor: '#00548A',
     badge: 'Bestsellers',
     subLinks: [
-      { label: 'Heritage Court', href: '/shop/mens?style=court' },
-      { label: 'Velocity Runners', href: '/shop/mens?style=runners' },
+      { label: 'Heritage Court', href: '/#featured-footwear' },
+      { label: 'Velocity Runners', href: '/#featured-footwear' },
     ],
   },
   {
     id: 'kids',
     title: "Kids' Footwear",
     tagline: 'Lightweight flex, breathable support, play-ready grip.',
-    href: '/shop/kids',
+    href: '/#featured-footwear',
     image: '/images/cat-kids.jpg',
     accentColor: '#CC1D5A',
     badge: 'Play-Ready',
     subLinks: [
-      { label: 'Easy-Strap Classics', href: '/shop/kids?style=straps' },
-      { label: 'Active Playground', href: '/shop/kids?style=runners' },
-      { label: 'First Steps (Toddler)', href: '/shop/kids?style=toddler' },
+      { label: 'Easy-Strap Classics', href: '/#featured-footwear' },
+      { label: 'Active Playground', href: '/#featured-footwear' },
+      { label: 'First Steps (Toddler)', href: '/#featured-footwear' },
     ],
   },
-]
-
-export const SHOP_QUICK_FILTERS = [
-  { label: 'All Footwear', href: '/shop' },
-  { label: "Women's Footwear", href: '/shop/womens' },
-  { label: "Men's Footwear", href: '/shop/mens' },
-  { label: "Kids' Footwear", href: '/shop/kids' },
 ]

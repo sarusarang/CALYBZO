@@ -2,6 +2,7 @@ import { HeroSection } from '@/components/home/HeroSection'
 import { StyleShowcaseSection } from '@/components/home/StyleShowcaseSection'
 import { FeaturedFootwear } from '@/components/home/FeaturedFootwear'
 import { CtaBannerSection } from '@/components/home/CtaBannerSection'
+import { WhatsAppFloat } from '@/components/common/WhatsAppFloat'
 import { SeoHead } from '@/components/seo/SeoHead'
 
 export function HomePage() {
@@ -18,6 +19,7 @@ export function HomePage() {
       <StyleShowcaseSection />
       <FeaturedFootwear />
       <CtaBannerSection />
+      <WhatsAppFloat />
     </>
   )
 }

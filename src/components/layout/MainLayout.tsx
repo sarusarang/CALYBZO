@@ -40,7 +40,7 @@ export function MainLayout() {
             initial={{ opacity: 0, y: 20, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
-            className="fixed right-4 bottom-24 z-50 flex items-center gap-2.5 rounded-full bg-[#231F20] px-5 py-3 text-xs font-semibold text-white shadow-xl lg:bottom-6"
+            className="fixed bottom-24 left-4 z-50 flex items-center gap-2.5 rounded-full bg-[#231F20] px-5 py-3 text-xs font-semibold text-white shadow-xl lg:bottom-7 lg:left-7"
           >
             <CheckCircle2 className="size-4 text-[#CC1D5A]" />
             <span>{toastMessage}</span>

@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Search, X, ArrowUpRight } from 'lucide-react'
 import { PRODUCTS } from '@/data/products'
@@ -7,7 +6,7 @@ import { useStore } from '@/context/store-context'
 import { EDITORIAL_EASE } from '@/components/animations/variants'
 
 export function SearchOverlay() {
-  const { isSearchOpen, closeSearch } = useStore()
+  const { isSearchOpen, closeSearch, jumpToFootwear } = useStore()
   const [query, setQuery] = useState('')
 
   const results = useMemo(() => {
@@ -67,11 +66,14 @@ export function SearchOverlay() {
 
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 {results.map((product) => (
-                  <Link
+                  <button
                     key={product.id}
-                    to={`/shop/${product.category}`}
-                    onClick={closeSearch}
-                    className="group flex items-center gap-3 rounded-2xl bg-[#FAF8F9] p-2.5 ring-1 ring-black/[0.04] transition-all hover:bg-white hover:shadow-md"
+                    type="button"
+                    onClick={() => {
+                      closeSearch()
+                      jumpToFootwear(product.category)
+                    }}
+                    className="group flex items-center gap-3 rounded-2xl bg-[#FAF8F9] p-2.5 text-left ring-1 ring-black/[0.04] transition-all hover:bg-white hover:shadow-md"
                   >
                     <img
                       src={product.image}
@@ -90,7 +92,7 @@ export function SearchOverlay() {
                       </p>
                     </div>
                     <ArrowUpRight className="size-4 text-[#645C60] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#CC1D5A]" />
-                  </Link>
+                  </button>
                 ))}
               </div>
             </div>
