@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Calybzo Brand Palette (extracted from public/logo-01.png) */
+  --brand-crimson: #cc1d5a;
+  --brand-crimson-dark: #9e1344;
+  --brand-crimson-deep: #5c0a28;
+  --brand-crimson-soft: #fdf0f4;
+
+  --brand-navy: #00548a;
+  --brand-navy-dark: #003a61;
+  --brand-navy-deep: #071e30;
+  --brand-navy-soft: #edf5fb;
+
+  --brand-ink: #231f20;
+  --brand-muted: #645c60;
+  --brand-surface: #faf8f9;
+  --brand-cream: #f5eff1;
+
+  /* Shadcn Semantic Tokens mapped to Calybzo Theme */
+  --background: #faf8f9;
+  --foreground: #231f20;
+  --card: #ffffff;
+  --card-foreground: #231f20;
+  --popover: #ffffff;
+  --popover-foreground: #231f20;
+  --primary: #cc1d5a;
+  --primary-foreground: #ffffff;
+  --secondary: #00548a;
+  --secondary-foreground: #ffffff;
+  --muted: #f3ecef;
+  --muted-foreground: #645c60;
+  --accent: #fdf0f4;
+  --accent-foreground: #cc1d5a;
+  --destructive: #d92d20;
+  --border: rgba(35, 31, 32, 0.09);
+  --input: rgba(35, 31, 32, 0.14);
+  --ring: #cc1d5a;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-heading: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Geist Variable", system-ui, -apple-system, sans-serif;
+
+  --color-brand-crimson: var(--brand-crimson);
+  --color-brand-crimson-dark: var(--brand-crimson-dark);
+  --color-brand-crimson-deep: var(--brand-crimson-deep);
+  --color-brand-crimson-soft: var(--brand-crimson-soft);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-navy-dark: var(--brand-navy-dark);
+  --color-brand-navy-deep: var(--brand-navy-deep);
+  --color-brand-navy-soft: var(--brand-navy-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-cream: var(--brand-cream);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+/* Lenis smooth scroll base rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: hidden;
+  }
+}
+
+/* Hide scrollbars nicely for horizontal mobile app carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

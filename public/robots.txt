@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://calybzo.com/sitemap.xml
