@@ -10,15 +10,16 @@ const CONTACT_ITEMS = [
     id: 'address',
     icon: MapPin,
     label: 'Address',
-    value: '2nd Floor, Tech Park, Infopark Road, Kakkanad, Kochi – 682030, Kerala, India',
+    value:
+      'Building No. 12/303-D, D1, Kolathara Chungam Kodinattumukku Road, Olavanna, Kozhikode, Kerala – 673025',
     href: undefined,
   },
   {
     id: 'phone',
     icon: Phone,
     label: 'Phone',
-    value: '+91 98765 43210',
-    href: 'tel:+919876543210',
+    value: '+91 88916 27979',
+    href: 'tel:+918891627979',
   },
   {
     id: 'email',
@@ -84,7 +85,7 @@ export function CtaBannerSection() {
 
               <MotionFade delay={0.32} y={14} className="mt-6">
                 <a
-                  href="https://wa.me/15550192834?text=Hi%20CALYBZO%2C%20I%20would%20like%20to%20connect!"
+                  href="https://wa.me/918891627979?text=Hi%20CALYBZO%2C%20I%20would%20like%20to%20connect!"
                   target="_blank"
                   rel="noreferrer"
                   className="group/btn inline-flex items-center gap-2.5 rounded-full bg-[#CC1D5A] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_-10px_rgba(204,29,90,0.65)] transition-all duration-300 hover:bg-[#00548A] active:scale-[0.98]"

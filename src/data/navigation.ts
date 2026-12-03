@@ -19,7 +19,7 @@ export const SHOP_MEGA_CATEGORIES: MegaMenuCategory[] = [
     title: "Women's Footwear",
     tagline: 'Sculpted silhouettes engineered for effortless poise.',
     href: '/#featured-footwear',
-    image: '/1200%20%C3%97%201600%20px%20ladies-01.jpg.jpeg',
+    image: '/CB%20997.jpg.jpeg',
     accentColor: '#CC1D5A',
     badge: 'New Season',
     subLinks: [

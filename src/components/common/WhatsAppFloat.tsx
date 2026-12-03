@@ -4,7 +4,7 @@ import { useScrollPosition } from '@/hooks/useScrollPosition'
 import { EDITORIAL_EASE } from '@/components/animations/variants'
 
 const WHATSAPP_URL =
-  'https://wa.me/15550192834?text=Hi%20CALYBZO%2C%20I%20would%20like%20to%20inquire%20about%20your%20footwear.'
+  'https://wa.me/918891627979?text=Hi%20CALYBZO%2C%20I%20would%20like%20to%20inquire%20about%20your%20footwear.'
 
 /**
  * Animated floating WhatsApp quick-chat button that appears smoothly

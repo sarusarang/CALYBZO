@@ -14,7 +14,6 @@ interface ProductCardProps {
 
 export function ProductCard({ product, className }: ProductCardProps) {
   const { toggleWishlist, isWishlisted } = useStore()
-  const [activeColorIndex, setActiveColorIndex] = useState(0)
   const [isHovered, setIsHovered] = useState(false)
 
   const wishlisted = isWishlisted(product.id)
@@ -70,35 +69,13 @@ export function ProductCard({ product, className }: ProductCardProps) {
       {/* Product Details */}
       <div className="flex flex-1 flex-col justify-between px-1 pt-2.5 pb-1 sm:px-1.5 sm:pt-3.5">
         <div>
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[10px] font-semibold tracking-[0.14em] text-[#00548A] uppercase sm:text-[11px]">
-              {product.category === 'mens'
-                ? "Men's"
-                : product.category === 'womens'
-                  ? "Women's"
-                  : "Kids'"}
-            </span>
-
-            {/* Color Dots */}
-            <div className="flex items-center gap-1 sm:gap-1.5">
-              {product.colors.map((color, index) => (
-                <button
-                  key={color.name}
-                  type="button"
-                  title={color.name}
-                  aria-label={`Select color ${color.name}`}
-                  onClick={() => setActiveColorIndex(index)}
-                  className={cn(
-                    'size-3 rounded-full border transition-transform duration-200 sm:size-3.5',
-                    activeColorIndex === index
-                      ? 'scale-115 border-[#231F20] ring-2 ring-[#CC1D5A]/25'
-                      : 'border-black/15 hover:scale-110'
-                  )}
-                  style={{ backgroundColor: color.hex }}
-                />
-              ))}
-            </div>
-          </div>
+          <span className="text-[10px] font-semibold tracking-[0.14em] text-[#00548A] uppercase sm:text-[11px]">
+            {product.category === 'mens'
+              ? "Men's"
+              : product.category === 'womens'
+                ? "Women's"
+                : "Kids'"}
+          </span>
 
           <h3 className="mt-1 truncate font-display text-sm font-semibold text-[#231F20] transition-colors group-hover:text-[#CC1D5A] sm:mt-1.5 sm:text-lg">
             {product.name}

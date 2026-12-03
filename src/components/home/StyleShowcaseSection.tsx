@@ -27,7 +27,7 @@ const SHOWCASE_CARDS: ShowcaseCardData[] = [
     headline:
       'Footwear That Moves With You, Comfortable, Durable, And Always In Style.',
     ctaLabel: 'Find Your Fit',
-    image: '/1200%20%C3%97%201600%20px%20ladies-04.jpg.jpeg',
+    image: '/CB%208058.jpg.jpeg',
     dotColor: '#CC1D5A',
     hoverButtonBg: 'group-hover:bg-[#CC1D5A]',
   },
