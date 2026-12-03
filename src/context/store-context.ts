@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react'
-import type { FootwearCategory } from '@/types/store'
+import type { FootwearFilter } from '@/types/store'
 
-export type FootwearFilter = 'all' | FootwearCategory
+export type { FootwearFilter }
 
 export interface StoreContextValue {
   wishlist: string[]

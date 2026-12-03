@@ -2,18 +2,11 @@ import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Pause, Play, ArrowRight } from 'lucide-react'
 import { HERO_SLIDES } from '@/data/products'
-import { useStore, type FootwearFilter } from '@/context/store-context'
+import { useStore } from '@/context/store-context'
 import { RevealText } from '@/components/animations/RevealText'
 import { EDITORIAL_EASE } from '@/components/animations/variants'
 
 const SLIDE_INTERVAL_MS = 6500
-
-function targetFromRoute(path: string): FootwearFilter {
-  if (path.includes('womens')) return 'womens'
-  if (path.includes('mens')) return 'mens'
-  if (path.includes('kids')) return 'kids'
-  return 'all'
-}
 
 export function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -107,7 +100,7 @@ export function HeroSection() {
               >
                 <button
                   type="button"
-                  onClick={() => jumpToFootwear(targetFromRoute(currentSlide.ctaTo))}
+                  onClick={() => jumpToFootwear(currentSlide.ctaCategory)}
                   className="group inline-flex items-center gap-2.5 rounded-2xl bg-[#CC1D5A] px-8 py-3.5 text-sm font-semibold text-white shadow-[0_14px_34px_-12px_rgba(204,29,90,0.55)] transition-all duration-300 hover:bg-[#00548A] active:scale-[0.98]"
                 >
                   <span>{currentSlide.ctaLabel}</span>
@@ -116,9 +109,7 @@ export function HeroSection() {
 
                 <button
                   type="button"
-                  onClick={() =>
-                    jumpToFootwear(targetFromRoute(currentSlide.secondaryTo))
-                  }
+                  onClick={() => jumpToFootwear(currentSlide.secondaryCategory)}
                   className="inline-flex items-center gap-2 rounded-2xl border border-[#231F20]/15 bg-white/75 px-6 py-3.5 text-sm font-semibold text-[#231F20] shadow-xs backdrop-blur-md transition-all duration-300 hover:border-[#231F20] hover:bg-[#231F20] hover:text-white"
                 >
                   {currentSlide.secondaryLabel}

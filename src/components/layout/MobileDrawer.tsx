@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, Home, Sparkles, X } from 'lucide-react'
-import { SHOP_MEGA_CATEGORIES } from '@/data/navigation'
+import { CATEGORY_HIGHLIGHTS } from '@/data/navigation'
 import { BrandLogo } from '@/components/common/BrandLogo'
 import { useStore, type FootwearFilter } from '@/context/store-context'
 import { smoothScrollTo } from '@/hooks/useLenis'
@@ -85,7 +85,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                 </div>
 
                 <div className="mt-3.5 space-y-2.5">
-                  {SHOP_MEGA_CATEGORIES.map((category) => (
+                  {CATEGORY_HIGHLIGHTS.map((category) => (
                     <button
                       key={category.id}
                       type="button"

@@ -88,7 +88,7 @@ export function SearchOverlay() {
                         {product.subtitle}
                       </p>
                       <p className="mt-1 text-xs font-bold text-[#00548A]">
-                        ₹{product.price}
+                        MRP ₹{product.price.toFixed(2).padStart(5, '0')}
                       </p>
                     </div>
                     <ArrowUpRight className="size-4 text-[#645C60] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#CC1D5A]" />

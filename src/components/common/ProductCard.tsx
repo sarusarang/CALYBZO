@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Heart } from 'lucide-react'
 import type { Product } from '@/types/store'
@@ -14,17 +13,11 @@ interface ProductCardProps {
 
 export function ProductCard({ product, className }: ProductCardProps) {
   const { toggleWishlist, isWishlisted } = useStore()
-  const [isHovered, setIsHovered] = useState(false)
-
   const wishlisted = isWishlisted(product.id)
-  const displayImage =
-    isHovered && product.hoverImage ? product.hoverImage : product.image
 
   return (
     <motion.article
       variants={itemVariants}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
       className={cn(
         'group relative flex flex-col overflow-hidden rounded-2xl bg-white p-2 shadow-[0_6px_28px_-14px_rgba(35,31,32,0.14)] ring-1 ring-black/[0.06] transition-shadow duration-500 hover:shadow-[0_18px_40px_-16px_rgba(204,29,90,0.18)] sm:p-3',
         className
@@ -34,7 +27,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#F4EEF0]">
         <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-105">
           <RevealImage
-            src={displayImage}
+            src={product.image}
             alt={product.name}
             className="h-full w-full object-cover"
           />
@@ -61,7 +54,9 @@ export function ProductCard({ product, className }: ProductCardProps) {
                 : 'bg-white/85 text-[#231F20] hover:bg-white hover:text-[#CC1D5A]'
             )}
           >
-            <Heart className={cn('size-3.5 sm:size-4', wishlisted && 'fill-current')} />
+            <Heart
+              className={cn('size-3.5 sm:size-4', wishlisted && 'fill-current')}
+            />
           </button>
         </div>
       </div>
@@ -87,13 +82,8 @@ export function ProductCard({ product, className }: ProductCardProps) {
 
         <div className="mt-2.5 flex items-baseline gap-2 border-t border-black/[0.05] pt-2 sm:mt-3 sm:pt-2.5">
           <span className="text-sm font-bold text-[#231F20] sm:text-base">
-            ₹{product.price}
+            MRP ₹{product.price.toFixed(2).padStart(5, '0')}
           </span>
-          {product.originalPrice && (
-            <span className="text-[11px] text-[#645C60] line-through sm:text-xs">
-              ₹{product.originalPrice}
-            </span>
-          )}
         </div>
       </div>
     </motion.article>

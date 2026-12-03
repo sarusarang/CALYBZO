@@ -44,8 +44,8 @@ export function SeoHead({
   title,
   description,
   path = '/',
-  image = '/1920x1080%20px-01.jpg.jpeg',
-  imageAlt = 'CALYBZO signature modern footwear',
+  image = '/og-image.jpg',
+  imageAlt = 'CALYBZO — Honouring Your Dignity logo',
   noIndex = false,
 }: SeoHeadProps) {
   useEffect(() => {
@@ -85,6 +85,12 @@ export function SeoHead({
       absoluteImage
     )
     upsertMeta(
+      'meta[property="og:image:url"]',
+      'property',
+      'og:image:url',
+      absoluteImage
+    )
+    upsertMeta(
       'meta[property="og:image:alt"]',
       'property',
       'og:image:alt',
@@ -92,6 +98,7 @@ export function SeoHead({
     )
 
     // Twitter / X
+    upsertMeta('meta[name="twitter:url"]', 'name', 'twitter:url', absoluteUrl)
     upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title)
     upsertMeta(
       'meta[name="twitter:description"]',

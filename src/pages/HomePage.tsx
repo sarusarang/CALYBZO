@@ -9,11 +9,11 @@ export function HomePage() {
   return (
     <>
       <SeoHead
-        title="CALYBZO — Honouring Your Dignity | Modern Sneakers & Footwear"
-        description="Explore CALYBZO signature footwear for Women's, Men's, and Kids'. Hand-finished leather court sneakers and breathable runners engineered for daily poise."
+        title="CALYBZO — Honouring Your Dignity | Modern Footwear"
+        description="Explore CALYBZO Women's, Men's, and Kids' footwear — crafted for everyday comfort, poise, and enduring dignity."
         path="/"
-        image="/1920x1080%20px-01.jpg.jpeg"
-        imageAlt="CALYBZO signature women's and men's modern footwear"
+        image="/og-image.jpg"
+        imageAlt="CALYBZO — Honouring Your Dignity"
       />
       <HeroSection />
       <StyleShowcaseSection />
